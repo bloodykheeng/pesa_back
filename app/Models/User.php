@@ -31,6 +31,7 @@ class User extends Authenticatable implements HasSnapshotSchema
         'email',
         'password',
         'status',
+        'receives_emails',
         'lastlogin',
         'photo_url',
         'cloudinary_photo_url',
@@ -65,6 +66,8 @@ class User extends Authenticatable implements HasSnapshotSchema
             // Was uncast, so it went out as "2025-12-14 20:08:50" with no Z and a browser read it as local time.
             'lastlogin' => Moment::class,
             'password' => 'hashed',
+            // Off: the system sends this account no email at all (App\Mail\SkipMutedRecipients).
+            'receives_emails' => 'boolean',
         ];
     }
 
@@ -136,6 +139,7 @@ class User extends Authenticatable implements HasSnapshotSchema
             'phone' => ['label' => 'Phone', 'type' => 'string'],
             'role' => ['label' => 'Role', 'type' => 'string', 'current' => fn (self $user) => $user->getRoleNames()->implode(', ') ?: null],
             'status' => ['label' => 'Status', 'type' => 'enum'],
+            'receives_emails' => ['label' => 'Gets emails', 'type' => 'boolean'],
             'gender' => ['label' => 'Gender', 'type' => 'enum'],
             'date_of_birth' => ['label' => 'Date of birth', 'type' => 'date'],
             'nin' => ['label' => 'NIN', 'type' => 'string'],

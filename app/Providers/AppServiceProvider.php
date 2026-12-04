@@ -40,6 +40,8 @@ class AppServiceProvider extends ServiceProvider
             }
         });
         Event::listen(fn (\Illuminate\Queue\Events\JobQueued $e) => \App\Events\StaffSignal::fire('queues'));
+        // An account with emails switched off gets none, whichever email it is (users.receives_emails).
+        Event::listen(\Illuminate\Mail\Events\MessageSending::class, [\App\Mail\SkipMutedRecipients::class, 'handle']);
         \Illuminate\Support\Facades\Queue::after(fn () => \App\Events\StaffSignal::fire('queues'));
         \Illuminate\Support\Facades\Queue::failing(fn () => \App\Events\StaffSignal::fire('queues'));
 

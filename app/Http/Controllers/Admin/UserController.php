@@ -190,6 +190,7 @@ class UserController extends Controller
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user?->id)],
             'phone' => ['nullable', 'string', 'max:20', Rule::unique('users', 'phone')->ignore($user?->id)],
             'status' => 'required|in:active,inactive',
+            'receives_emails' => 'sometimes|boolean',
             'gender' => 'nullable|in:male,female',
             'nin' => 'nullable|string|max:20',
             'date_of_birth' => 'nullable|date|before:today',
@@ -202,6 +203,6 @@ class UserController extends Controller
 
     private function fields(array $data): array
     {
-        return collect($data)->only(['name', 'email', 'phone', 'status', 'gender', 'nin', 'date_of_birth'])->all();
+        return collect($data)->only(['name', 'email', 'phone', 'status', 'receives_emails', 'gender', 'nin', 'date_of_birth'])->all();
     }
 }
